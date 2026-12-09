@@ -1,0 +1,9 @@
+# Game server (Socket.IO needs a long-running server — Vercel can't host it). Deploy on Render: New → Blueprint.
+services:
+  - type: web
+    name: infected-server
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
